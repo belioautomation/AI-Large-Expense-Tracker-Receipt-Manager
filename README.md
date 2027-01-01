@@ -1,293 +1,206 @@
-# 🚀 AI Large Expense Tracker & Receipt Manager
-
-![n8n](https://img.shields.io/badge/n8n-Automation-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge)
-![Google Drive](https://img.shields.io/badge/Google%20Drive-API-34A853?style=for-the-badge&logo=googledrive&logoColor=white)
-![Google Sheets](https://img.shields.io/badge/Google%20Sheets-API-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
-![Telegram](https://img.shields.io/badge/Telegram-Bot-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)
-![Gmail](https://img.shields.io/badge/Gmail-API-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
-
-An AI-powered expense automation workflow built with **n8n** that automatically processes receipts, extracts structured expense information using AI, logs records into Google Sheets, detects high-value expenses, sends real-time notifications, and archives processed receipts in Google Drive.
-
----
-
-# 📖 Overview
-
-## Problem
-
-Tracking business expenses manually can be slow, repetitive, and prone to human error. Processing receipts, extracting important information, categorizing expenses, updating spreadsheets, and monitoring unusually large transactions often consume valuable time.
-
-## Solution
-
-This workflow automates the entire expense management process using **n8n**, **AI**, and **Google Workspace**. It continuously monitors uploaded receipts, extracts structured information using OCR and AI, records expenses into Google Sheets, detects high-value transactions, sends notifications, and archives processed receipts automatically.
-
----
-
-# ✨ Features
-
-## 📄 Receipt Processing
-
-- Automatically monitor Google Drive for new receipts
-- OCR text extraction from PDF and image files
-- AI-powered receipt analysis
-- Vendor recognition
-- Receipt date extraction
-- Payment method detection
-- Tax / VAT extraction
-
-## 💰 Expense Management
-
-- AI expense categorization
-- Automatic Google Sheets logging
-- Data normalization
-- Structured JSON parsing
-
-## 🚨 Smart Notifications
-
-- Detect large expenses automatically
-- Telegram alerts
-- Gmail notifications
-- Conditional workflow routing
-
-## 📂 File Management
-
-- Archive processed receipts
-- Organize Google Drive folders
-- Maintain a clean workflow pipeline
-
----
-
-# 🏗️ Workflow Architecture
-
-```text
-Finance/Incoming
-        │
-        ▼
-Google Drive Trigger
-        │
-        ▼
-Download Receipt
-        │
-        ▼
-Extract Text (OCR)
-        │
-        ▼
-AI Receipt Analyzer
-(Google Gemini / OpenRouter)
-        │
-        ▼
-Structured Output Parser
-        │
-        ▼
-Normalize Receipt Data
-(Code Node)
-        │
-        ▼
-Google Sheets
-(Expense Tracker)
-        │
-        ▼
-Check Expense Amount
-      (IF > ₱5,000)
-        │
- ┌──────┴────────┐
- │               │
- ▼               ▼
-Telegram Alert  Archive Receipt
- │
- ▼
-Gmail Alert
- │
- ▼
-Archive Receipt
-```
-
----
-
-# 📸 Workflow Screenshot
+# AI Expense Tracker & Receipt Manager
 
 <p align="center">
-    <img src="docs/workflow.png" width="100%">
+  <img src="https://img.shields.io/badge/n8n-Workflow%20Automation-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n">
+  <img src="https://img.shields.io/badge/OpenRouter-AI%20Extraction-6C63FF?style=for-the-badge" alt="OpenRouter">
+  <img src="https://img.shields.io/badge/Google%20Drive-Receipt%20Intake-34A853?style=for-the-badge&logo=googledrive&logoColor=white" alt="Google Drive">
+  <img src="https://img.shields.io/badge/Google%20Sheets-Expense%20Log-34A853?style=for-the-badge&logo=googlesheets&logoColor=white" alt="Google Sheets">
+  <img src="https://img.shields.io/badge/Telegram-Alerts-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
+  <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="MIT License">
 </p>
 
----
+An AI-assisted receipt processing workflow built with n8n. It monitors a Google Drive folder for new PDF receipts, extracts receipt text, converts the information into structured expense fields, records the result in Google Sheets, and routes high-value expenses to notification channels.
 
-# 🛠️ Tech Stack
+The project demonstrates document extraction, structured AI output, data normalization, threshold-based routing, and Google Workspace integration.
 
-## 🤖 Workflow Automation
+## At a glance
 
-- n8n
+| Area | Implementation |
+|---|---|
+| Workflow engine | n8n |
+| Receipt intake | Google Drive folder trigger |
+| Current file extraction | PDF |
+| AI extraction | OpenRouter chat model |
+| Structured data | n8n Structured Output Parser |
+| Normalization | JavaScript |
+| Expense log | Google Sheets |
+| Large-expense alerts | Telegram and Gmail |
+| Current alert threshold | Greater than ₱5,000 |
+| Receipt archive | Google Drive |
 
-## 🧠 Artificial Intelligence
+## The problem
 
-- Google Gemini
-- OpenRouter
+Manual receipt processing requires repeatedly reading receipts, extracting vendor and payment details, categorizing expenses, updating spreadsheets, and noticing unusually large transactions. This process is repetitive and can lead to inconsistent records.
 
-## ☁️ Google Workspace
+## The solution
 
-- Google Drive API
-- Google Sheets API
-- Gmail API
+The workflow watches a configured Google Drive folder, downloads a new PDF receipt, extracts its text, and asks an AI agent to return structured fields. A JavaScript node normalizes numeric values before the expense record is appended to Google Sheets. A conditional branch checks the configured threshold and sends alerts for large expenses before moving the receipt into a processed folder.
 
-## 🔗 Integrations
+## Workflow architecture
 
-- Telegram Bot API
-- OCR (Extract From File)
-
-## 💻 Programming
-
-- JavaScript
-
----
-
-# 📊 Google Sheets Output
-
-| Date | Vendor | Category | Amount | Currency | Payment Method | Tax | Summary |
-|------|---------|----------|--------:|----------|----------------|------|---------|
-| 2026-07-30 | Starbucks | Food & Beverage | ₱245 | PHP | Credit Card | ₱26 | Coffee and snacks |
-
----
-
-# 📂 Google Drive Structure
+<p align="center">
+  <img src="docs/workflow.png" alt="AI Expense Tracker workflow" width="100%">
+</p>
 
 ```text
-Finance/
-│
-├── Incoming/
-├── Processed/
-└── Error/ (Optional)
+Google Drive — Incoming
+          |
+          v
+Download PDF Receipt
+          |
+          v
+Extract PDF Text
+          |
+          v
+AI Receipt Analyzer
+          |
+          v
+Structured Output Parser
+          |
+          v
+Normalize Expense Values
+          |
+          v
+Append Record to Google Sheets
+          |
+          v
+Check Amount > ₱5,000
+       /          \
+      /            \
+     v              v
+Large Expense     Standard Expense
+     |              |
+     v              |
+Telegram Alert      |
+     |              |
+     v              |
+Gmail Alert         |
+     |              |
+     +-------+------+
+             |
+             v
+Move Receipt to Processed Folder
 ```
 
----
+## Key capabilities
 
-# 📂 Repository Structure
+- **Automated receipt intake** — monitors a specific Google Drive folder for new files.
+- **PDF text extraction** — extracts text from PDF receipts using n8n's Extract From File node.
+- **AI field extraction** — returns vendor, date, amount, currency, category, payment method, tax, and summary.
+- **Structured output validation** — uses an output parser to enforce the expected data shape.
+- **Value normalization** — converts amount and tax values into numeric fields and applies a fallback category.
+- **Expense logging** — appends structured records to Google Sheets.
+- **Threshold-based alerts** — checks for amounts greater than ₱5,000 and sends Telegram and Gmail notifications.
+- **Receipt organization** — moves processed files into the configured Google Drive folder.
+
+## Demo and sample
+
+- [View workflow demo video](docs/workflow-demo.webm)
+- [Open sample receipt PDF](examples/sample_receipt.pdf)
+- [View receipt-analysis prompt](prompts/receipt-analysis.md)
+
+## Example expense record
+
+The following is an illustrative output schema, not a claim of a live production transaction.
+
+| Field | Example |
+|---|---|
+| Date | 2026-07-30 |
+| Vendor | Example Store |
+| Category | Office Supplies |
+| Amount | 5,250 |
+| Currency | PHP |
+| Payment Method | Card |
+| Tax | 250 |
+| Summary | Office supplies purchase |
+
+## Repository structure
 
 ```text
 AI-Large-Expense-Tracker-Receipt-Manager/
-│
-├── workflow/
-│   └── workflow.json
-│
+├── README.md
+├── LICENSE
+├── AI Large Expense Tracker & Receipt Manager.json
 ├── docs/
 │   ├── workflow.png
-│   └── architecture.png
-│
-├── prompts/
-│   └── receipt-analysis.md
-│
+│   └── workflow-demo.webm
 ├── examples/
 │   └── sample_receipt.pdf
-│
-├── README.md
-└── LICENSE
+└── prompts/
+    └── receipt-analysis.md
 ```
 
----
+## Setup
 
-# ⚙️ Setup Guide
+### 1. Clone the repository
 
-### 1. Import the Workflow
+```bash
+git clone https://github.com/belioautomation/AI-Large-Expense-Tracker-Receipt-Manager.git
+cd AI-Large-Expense-Tracker-Receipt-Manager
+```
 
-Import the workflow JSON into your n8n instance.
+### 2. Import the workflow
 
-### 2. Configure Credentials
+Import:
 
-Configure the following credentials:
+```text
+AI Large Expense Tracker & Receipt Manager.json
+```
+
+### 3. Configure credentials
+
+Create your own n8n credentials for:
 
 - Google Drive OAuth2
+- OpenRouter API
 - Google Sheets OAuth2
-- Google Gemini API or OpenRouter
+- Telegram Bot API
 - Gmail OAuth2
-- Telegram Bot
 
-### 3. Configure Workflow
+### 4. Configure folders and spreadsheet
 
-Update:
+Update the Google Drive incoming and processed folders, then select your own Google Sheets document and worksheet.
 
-- Google Drive Folder ID
-- Google Sheets Spreadsheet ID
-- Telegram Chat ID
-- Large Expense Threshold
-- AI Prompt (Optional)
+### 5. Configure notification destinations
 
-### 4. Activate the Workflow
+Replace the placeholders in the workflow:
 
-Enable the workflow to begin monitoring incoming receipts automatically.
+- `YOUR_TELEGRAM_CHAT_ID`
+- `YOUR_ALERT_EMAIL`
 
----
+### 6. Review the threshold
 
-# 🔐 Required Credentials
+The exported IF node checks whether the amount is greater than **₱5,000**. Adjust the threshold and currency handling if your use case differs.
 
-| Service | Purpose |
-|----------|----------|
-| Google Drive | Monitor uploaded receipts |
-| Google Sheets | Store structured expense records |
-| Google Gemini / OpenRouter | AI receipt analysis |
-| Gmail | Email notifications |
-| Telegram Bot | Real-time alerts |
-| n8n | Workflow orchestration |
+### 7. Test with sample PDFs
 
----
+Use the sample receipt or a non-sensitive test receipt. Verify the extracted fields, numeric values, spreadsheet row, alert routing, and file movement before activating the workflow.
 
-# 💼 Business Value
+## Security and financial-data handling
 
-This workflow helps organizations and individuals:
+- Store API credentials in n8n's credential manager.
+- Use test receipts without personal or payment-card information.
+- Restrict access to the Drive folders and expense spreadsheet.
+- Validate extracted amounts and tax values against the original receipt before relying on them.
+- Do not treat AI extraction as an accounting control or fraud-detection system.
 
-- Reduce manual expense processing
-- Improve financial record accuracy
-- Detect unusually large expenses instantly
-- Automate bookkeeping tasks
-- Maintain organized digital receipts
-- Increase productivity through workflow automation
+## Current limitations
 
----
+- The current exported extraction path is configured for **PDF receipts**; image-specific OCR handling is not included in this workflow export.
+- The threshold is a fixed value in the exported IF node and should be adjusted for other currencies or policies.
+- AI extraction can make mistakes; human review is required for financial records.
+- No budget dashboard, accounting-system integration, approval workflow, or fraud-detection engine is included.
+- The workflow is exported as **inactive** and requires live credential and execution testing.
 
-# 💡 Skills Demonstrated
+## Skills demonstrated
 
-- AI Workflow Automation
-- OCR & Document Processing
-- Prompt Engineering
-- Structured JSON Parsing
-- Google Workspace Automation
-- Google Drive API Integration
-- Google Sheets Automation
-- Gmail API Integration
-- Telegram Bot Integration
-- REST API Integration
-- JavaScript Data Transformation
-- Conditional Workflow Routing
-- Financial Process Automation
+AI workflow automation · PDF processing · Structured AI output · Data normalization · JavaScript · Google Drive integration · Google Sheets automation · Conditional routing · Notification automation
 
----
+## Author
 
-# 🚀 Future Improvements
+**Belio Sinangote**  
+GitHub: [belioautomation](https://github.com/belioautomation) · LinkedIn: [Belio Sinangote](https://www.linkedin.com/in/belio-sinangote-180375402/)
 
-- Multi-currency support
-- AI fraud detection
-- Budget analytics dashboard
-- Monthly expense reports
-- Duplicate receipt detection
-- Accounting software integration (QuickBooks, Xero)
-- Receipt approval workflow
-- AI-powered spending insights
+## License
 
----
-
-# 📄 License
-
-This project is licensed under the **MIT License**.
-
----
-
-# 👨‍💻 Author
-
-**Belio C. Sinangote**
-
-BS Information Technology Student  
-AI Automation Developer | n8n Workflow Builder
-
-- GitHub: https://github.com/belioautomation
-- LinkedIn: https://www.linkedin.com/in/belio-sinangote-180375402
-  
----
+This project is licensed under the [MIT License](LICENSE).
