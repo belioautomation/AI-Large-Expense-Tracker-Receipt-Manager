@@ -319,7 +319,7 @@
     },
     {
       "parameters": {
-        "chatId": "5518864435",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "=💸 Large Expense Detected\n\nVendor:\n{{$json.vendor}}\n\nCategory:\n{{$json.category}}\n\nAmount:\n₱{{$json.amount}}\n\nPayment:\n{{$json.payment_method}}\n\nDate:\n{{$json.date}}\n\nSaved to Google Sheets.",
         "additionalFields": {}
       },
@@ -341,7 +341,7 @@
     },
     {
       "parameters": {
-        "sendTo": "beliosinangote2@gmail.com",
+        "sendTo": "YOUR_ALERT_EMAIL",
         "subject": "Large Expense Alert",
         "emailType": "text",
         "message": "=A large expense has been detected.\n\nVendor:\n{{$json.vendor}}\n\nCategory:\n{{$json.category}}\n\nAmount:\n₱{{$json.amount}}\n\nTax:\n₱{{$json.tax}}\n\nPayment:\n{{$json.payment_method}}\n\nDate:\n{{$json.date}}\n\nSummary:\n{{$json.summary}}",
